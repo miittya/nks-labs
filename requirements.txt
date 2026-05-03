@@ -1,0 +1,11 @@
+torch
+transformers
+datasets
+accelerate
+peft
+trl
+bitsandbytes
+fastapi
+uvicorn
+python-multipart
+

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НКС Lab3 Chat</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 32px auto; padding: 0 16px; }
+    #log { border: 1px solid #ddd; min-height: 320px; padding: 16px; white-space: pre-wrap; }
+    form { display: flex; gap: 8px; margin-top: 12px; }
+    input { flex: 1; padding: 10px; }
+    button { padding: 10px 16px; }
+  </style>
+</head>
+<body>
+  <h1>Эксперт по Bag-of-Words и TF-IDF</h1>
+  <div id="log"></div>
+  <form id="form">
+    <input id="message" placeholder="Задайте вопрос по BoW или TF-IDF">
+    <button>Отправить</button>
+  </form>
+  <script>
+    const log = document.querySelector("#log");
+    const form = document.querySelector("#form");
+    const input = document.querySelector("#message");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+      log.textContent += `Вы: ${message}\n`;
+      input.value = "";
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+      });
+      const data = await res.json();
+      log.textContent += `Бот: ${data.response}\n\n`;
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.gguf
+models/
+my_finetuned_model_lab3/
+lora_adapter_bow_tfidf/
+outputs/
+wandb/
+
